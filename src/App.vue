@@ -40,8 +40,16 @@ function startTimer() {
     if(time.value > 0) {
       time.value -= 1;
     }
+    if(time.value === 0){
+      setTimeout(() => {
+        alert("時間になりました！");
+    },10);
+    resetTimer();
+    }
   },1000);
 }
+
+
 
 function stopTimer(){
   clearInterval(timerId.value);
