@@ -6,9 +6,9 @@
     </div>
     <div class="timer">{{ formatTime }}</div>
     <div class="controls">
-      <button @click="setTime">セット</button>
-      <button @click="startTime">スタート</button>
-      <button @click="stopTimer">ストップ</button>
+      <button @click="setTime" >セット</button>
+      <button @click="startTimer" >スタート</button>
+      <button @click="stopTimer" >ストップ</button>
     </div>
   </div>
 </template>
@@ -20,6 +20,7 @@ const inputMinutes = ref(0);
 const time = ref(0);
 let timerId = ref(null);
 
+
 const formatTime = computed(() => {
   const minutes = Math.floor(time.value / 60);
   const seconds = ((time.value / 60) % 1) * 60;
@@ -28,6 +29,7 @@ const formatTime = computed(() => {
 
 function setTime(){
   time.value = inputMinutes.value *60;
+  
 }
 
 function startTimer() {
