@@ -8,6 +8,7 @@
     <div class="controls">
       <button @click="setTime">セット</button>
       <button @click="startTime">スタート</button>
+      <button @click="stopTimer">ストップ</button>
     </div>
   </div>
 </template>
@@ -35,6 +36,11 @@ function startTimer() {
       time.value -= 1;
     }
   },1000);
+}
+
+function stopTimer(){
+  clearInterval(timerId.value);
+  timerId.value = null;
 }
 
 </script>
