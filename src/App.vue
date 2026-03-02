@@ -18,7 +18,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'; 
+import { ref, computed, onMounted } from 'vue'; 
 import ButtonControl from './components/ButtonControl.vue';
 
 const inputMinutes = ref(0);
@@ -40,20 +40,25 @@ function setTime(){
 }
 
 function startTimer() {
-  timerId.value = setInterval(() => {
+  if (timerId.value === null && timeSet.value){
+    timerId.value = setInterval(() => {
     if(time.value > 0) {
       time.value -= 1;
-    }
+      localStorage.setItem("savedTime",time.value);
+      localStorage.setItem("savedTimestamp",Date.now());
+
+
     if(time.value === 0){
       setTimeout(() => {
         alert("時間になりました！");
     },10);
     resetTimer();
     }
+   }
   },1000);
 }
 
-
+}
 
 function stopTimer(){
   clearInterval(timerId.value);
@@ -66,6 +71,19 @@ function resetTimer() {
   time.value = startingTime.value;
 }
 
+onMounted(() =>{
+  const savedTime = localStorage.getItem("savedTime");
+  const savedTimestamp = localStorage.getItem("savedTimestamp");
+
+  if(savedTime !== null && savedTimestamp !== null){
+    const currentTime = Date.now();
+    const elapsedSeconds = Math.floor((currentTime - Number(savedTimestamp)) / 1000);
+    let calculatedTime = Number(savedTime) - elapsedSeconds;
+    time.value = calculatedTime;
+    timeSet.value = true ;
+    startTimer();
+  }
+})
 </script>
 
 <style>

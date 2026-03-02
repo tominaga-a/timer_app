@@ -1,3 +1,5 @@
+親にクリックの通知を送ることに専念したファイル
+
 <template>
   <div class="controls">
     <button @click="setTime" :disabled="isSetDisabled">セット</button>
@@ -17,11 +19,11 @@ defineProps({
 });
 
 const emit = defineEmits(['setTime', 'startTimer', 'stopTimer', 'resetTimer']);
-
+/*親コンポに関数渡している。親は@setTimeという形で受け取る*/
 const setTime = () => {
   emit('setTime');
 };
-
+/*親にSetTimeが押されたよ！と通知*/
 const startTimer = () => {
   emit('startTimer');
 };
