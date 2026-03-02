@@ -69,7 +69,7 @@ function resetTimer() {
   clearInterval(timerId.value);
   timerId.value = null;
   time.value = startingTime.value;
-  localStorage.removeItem('savedTime');/*localStrageに保存したものをremoveItemで削除*/
+  localStorage.removeItem('savedTime');/*localStorageに保存したものをremoveItemで削除*/
   localStorage.removeItem('savedTimestamp');
   localStorage.removeItem('timerRunning');
 }
